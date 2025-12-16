@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Olga 💚</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(1.5px 1.5px at 70% 60%, white, transparent),
+        radial-gradient(1px 1px at 40% 80%, white, transparent),
+        radial-gradient(2px 2px at 80% 20%, white, transparent);
+      opacity: 0.8;
+    }
+
+    .card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      padding: 28px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      z-index: 1;
+    }
+
+    h1 {
+      color: #2f855a;
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    p {
+      color: #444;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .timer {
+      margin: 18px 0;
+      padding: 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #d9afd9, #97d9e1);
+      font-weight: bold;
+      color: #2d3748;
+      font-size: 14px;
+    }
+
+    .timer span {
+      display: block;
+      font-size: 16px;
+      margin-top: 5px;
+    }
+
+    .flores {
+      font-size: 22px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Música de fondo -->
+  <audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card" onclick="activarMusica()">
+    <h1>🌿 Para Vos, Siempre 💐</h1>
+
+    <p>
+      Olga,
+      <br><br>
+      No es una fecha especial cualquiera,  
+      solo uno de esos momentos en los que quiero  
+      recordarte lo importante que sos para mí.
+      <br><br>
+      Desde aquel 8 de diciembre de 2022,  
+      mi vida empezó a crecer distinto,  
+      como un árbol bajo las estrellas,  
+      firme, vivo y lleno de flores 🌳✨
+      <br><br>
+      Gracias por quedarte,  
+      por acompañarme  
+      y por ser mi hogar.
+    </p>
+
+    <div class="timer">
+      ⏳ Nuestro tiempo juntos
+      <span id="contador"></span>
+    </div>
+
+    <div class="flores">✨ 🌙 ⭐ 🌌 💫</div>
+  </div>
+
+  <script>
+    const inicio = new Date('2022-12-08T00:00:00');
+    const audio = document.getElementById('musica');
+    audio.volume = 0.3;
+
+    function activarMusica() {
+      audio.play().catch(() => {});
+    }
+
+    function actualizarContador() {
+      const ahora = new Date();
+      let diff = ahora - inicio;
+
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diff / (1000 * 60)) % 60);
+      const segundos = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('contador').textContent =
+        `${dias} días, ${horas} h, ${minutos} min, ${segundos} s`;
+    }
+
+    setInterval(actualizarContador, 1000);
+    actualizarContador();
+
+    window.onload = () => {
+      const telefono = "595XXXXXXXXX";
+
+      const mensaje = `🌿 Olga 💚
+
+No es una fecha cualquiera,
+solo quería recordarte lo mucho que significás para mí.
+
+Desde el 8/12/22, cada día a tu lado florece,
+y mi amor por vos sigue creciendo 🌳✨
+
+Gracias por ser mi hogar, hoy y siempre 💐`;
+
+      const url = "https://wa.me/" + telefono + "?text=" + encodeURIComponent(mensaje);
+      window.open(url, "_blank");
+    };
+  </script>
+
+</body>
+</html>
